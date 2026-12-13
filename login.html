@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | القاسم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-body">
+
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-logo">
+        <i class="fa-solid fa-droplet"></i>
+        <h1>القاسم</h1>
+        <p>لوحة التحكم</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="email" class="form-control" placeholder="admin@alqasim.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <div class="password-wrap">
+            <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+            <button type="button" class="toggle-password" id="togglePassword"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+
+        <div class="login-error" id="loginError"></div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          <i class="fa-solid fa-right-to-bracket"></i> دخول
+        </button>
+      </form>
+
+      <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-right"></i> العودة للموقع</a>
+    </div>
+  </div>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | القاسم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin-auth.js"></script>
+</head>
+<body class="admin-body">
+
+  <aside class="admin-sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo"><i class="fa-solid fa-droplet"></i> القاسم</a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="side-link active" data-section="dashboard"><i class="fa-solid fa-gauge-high"></i> <span>لوحة المعلومات</span></a>
+      <a href="#" class="side-link" data-section="products"><i class="fa-solid fa-box"></i> <span>المنتجات</span></a>
+      <a href="#" class="side-link" data-section="settings"><i class="fa-solid fa-gear"></i> <span>إعدادات الموقع</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="side-link" target="_blank"><i class="fa-solid fa-globe"></i> <span>عرض الموقع</span></a>
+      <a href="#" class="side-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> <span>تسجيل الخروج</span></a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+      <h1 id="pageTitle">لوحة المعلومات</h1>
+      <div class="admin-user"><div class="user-avatar"><i class="fa-solid fa-user"></i></div></div>
+    </header>
+
+    <!-- لوحة المعلومات -->
+    <section class="admin-section active" id="section-dashboard">
+      <div class="dashboard-welcome">
+        <h2>👋 أهلاً بك في لوحة تحكم القاسم</h2>
+        <p>من هنا يمكنك إدارة المنتجات وإعدادات الموقع.</p>
+      </div>
+    </section>
+
+    <!-- المنتجات -->
+    <section class="admin-section" id="section-products">
+      <div class="section-toolbar">
+        <h2>إدارة المنتجات</h2>
+        <button class="btn btn-primary" onclick="window.openProductForm()"><i class="fa-solid fa-plus"></i> إضافة منتج</button>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>الصورة</th><th>الاسم</th><th>السعر</th><th>إجراءات</th></tr></thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section class="admin-section" id="section-settings">
+      <div class="section-toolbar"><h2>إعدادات الموقع</h2></div>
+      <form id="settingsForm" class="settings-form">
+        <div class="settings-group">
+          <h3>🎨 الهوية البصرية</h3>
+          <div class="form-group">
+            <label>الشعار (Logo)</label>
+            <div class="logo-uploader">
+              <div class="logo-preview" id="logoPreview" style="background: #040a18;">
+                <img id="currentLogo" src="" style="max-width:200px; max-height:100px; display:none;">
+                <i class="fa-solid fa-image placeholder-icon" id="logoPlaceholder"></i>
+              </div>
+              <input type="file" id="logoInput" accept="image/*" hidden>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('logoInput').click()"><i class="fa-solid fa-upload"></i> رفع شعار</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label style="display:flex;gap:10px;cursor:pointer;"><input type="checkbox" name="logo_transparent" id="logoTransparent"> إزالة خلفية الشعار</label></div>
+            <div class="form-group"><label>حجم الشعار (0.5 - 1.5)</label><input type="number" name="logo_scale" step="0.1" min="0.5" max="1.5" class="form-control"></div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>📍 معلومات التواصل</h3>
+          <div class="form-row">
+            <div class="form-group"><label>اسم الموقع</label><input type="text" name="site_name" class="form-control"></div>
+            <div class="form-group"><label>الشعار النصي</label><input type="text" name="tagline" class="form-control"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>رقم الواتساب</label><input type="text" name="whatsapp" class="form-control" placeholder="963937435470"></div>
+            <div class="form-group"><label>الهاتف للعرض</label><input type="text" name="phone" class="form-control"></div>
+          </div>
+          <div class="form-group"><label>العنوان</label><textarea name="address" class="form-control" rows="2"></textarea></div>
+        </div>
+
+        <div class="settings-actions">
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> حفظ الإعدادات</button>
+          <span id="saveStatus" style="font-weight:700;"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal إضافة/تعديل -->
+  <div class="admin-modal" id="adminModal">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">إضافة</h3>
+        <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="productForm" class="modal-body">
+        <div id="dynamicFields"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>إلغاء</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="admin-app.js"></script>
+</body>
+</html>
